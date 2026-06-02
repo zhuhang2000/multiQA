@@ -4,6 +4,9 @@
 scikit-learn>=1.0
 numpy>=1.21
 
+# 第二阶段 benchmark 画图（可选，缺失时跳过画图步骤）：
+matplotlib>=3.5
+
 # 测试：
 pytest>=7.0
 
