@@ -1,0 +1,3 @@
+{"id": "001", "image_path": "data/images/cat.png", "text": "A photo taken in a living room.", "question": "What animal is in the image?", "answer": "a cat", "qtype": "open"}
+{"id": "002", "image_path": "data/images/chart.png", "text": "Quarterly revenue chart for 2025.", "question": "Which quarter had the highest revenue?", "answer": "Q4", "qtype": "open"}
+{"id": "003", "image_path": null, "text": "The Eiffel Tower is located in Paris, France.", "question": "Where is the Eiffel Tower located?", "answer": "Paris", "qtype": "open"}

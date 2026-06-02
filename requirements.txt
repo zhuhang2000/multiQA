@@ -1,0 +1,15 @@
+# 第一版核心运行时无第三方强依赖（仅用标准库即可跑通 mock 流程）。
+
+# 校准器（calibrate.py）需要：
+scikit-learn>=1.0
+numpy>=1.21
+
+# 测试：
+pytest>=7.0
+
+# --- 以下为后续接入真实 Qwen-VL-7B 后端时按需启用 ---
+# torch>=2.1
+# transformers>=4.40
+# accelerate>=0.27
+# pillow>=10.0
+# vllm>=0.4  # 如使用 vLLM 后端
