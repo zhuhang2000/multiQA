@@ -7,6 +7,9 @@ numpy>=1.21
 # 第二阶段 benchmark 画图（可选，缺失时跳过画图步骤）：
 matplotlib>=3.5
 
+# 第三阶段下游对照实验（config.py 读 yaml 配置）：
+pyyaml>=6.0
+
 # 测试：
 pytest>=7.0
 

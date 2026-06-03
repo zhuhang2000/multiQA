@@ -25,6 +25,9 @@ dist/
 # Runtime outputs
 outputs/
 
+# 第三阶段实验产物（checkpoint / 跑分 / 监控曲线 / 缓存）
+stage3_eval/results/
+
 # Editor and OS files
 .vscode/
 .idea/
