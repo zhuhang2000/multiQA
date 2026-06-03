@@ -1,0 +1,34 @@
+# =============================================================================
+# experiment.yaml —— 三组对照的定义（只描述「数据怎么来」，不碰训练超参）
+# =============================================================================
+# 设计原则：每组只允许出现 method / dataset / note 三个键（见 config.ALLOWED_GROUP_KEYS）。
+# 训练超参一律继承 base_train.yaml。任何组里写了训练超参（如 learning_rate），
+# config.py 会直接报错——这就是「唯一变量是数据来源」的结构化保证。
+# -----------------------------------------------------------------------------
+
+base: base_train.yaml             # 共享训练超参（相对本文件所在目录）
+
+# --- 候选池与筛选参数（三组共用，保证同量对照）---
+candidate_pool: data/stage3_candidates.jsonl
+n_target: 300                     # 冒烟用几百条；正式实验改成 10000 ~ 30000
+filter_seed: 42                   # random 组与各方法的固定随机种子
+
+# --- 训练 / 评估后端 ---
+train_backend: mock               # mock(冒烟，无 GPU) / llamafactory / swift
+output_root: stage3_eval/results  # 每组的 checkpoint / 跑分 / 监控曲线落盘根目录
+
+# --- 下游评估 ---
+benchmarks:                       # 单卡现实下选 2~3 个即可
+  - sciqa                         # ScienceQA：综合
+  - chartqa                       # ChartQA：强视觉依赖，最能体现方法价值
+  - mmbench                       # MMBench / 可换 MathVista
+probe_set: data/stage3_probe.jsonl  # collapse_mon 固定探针集（三组共用同一份）
+
+# --- 三组：唯一差异是 method（用哪种方法筛的数据）---
+groups:
+  - method: random                # 下界：固定 seed 随机取，不看任何质量分
+    note: lower-bound (random sampling)
+  - method: ours                  # 主角：第一阶段校准分排序取 topN
+    note: ours (calibrated score, stage-1)
+  - method: strong_api            # 上界：强模型逐条判质量取 topN（唯一允许碰 API 处）
+    note: upper-bound (strong API judge)
